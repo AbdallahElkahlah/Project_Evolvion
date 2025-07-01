@@ -1,0 +1,10 @@
+Project evolvion
+
+A software that would track storage and offer best prices from different 
+warehouses and rating and qualities for best supplies.
+
+-slogans:
+
+Effortless Solutions for a Smarter Tomorrow
+
+Evolving Your World, One Step at a Time.

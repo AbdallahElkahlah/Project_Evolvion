@@ -1,0 +1,13 @@
+#!/bin/bash
+set -Eeuo pipefail
+
+# Check if the SQLite database exists
+if [ ! -f "var/Spacemate.sqlite3" ]; then
+    echo "Error: can't find database var/Spacemate.sqlite3"
+    echo "Try: ./bin/spacematedb create"
+    exit 1
+fi
+
+# Run the Flask development server
+npx webpack --watch &
+flask --app spacemate --debug run --host 0.0.0.0 --port 8000
