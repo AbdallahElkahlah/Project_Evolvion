@@ -1,203 +1,240 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Evolvion</title>
-        <style>
-            .header {
-                width: 350px;
-                height: 400px;
-                font-size: 72px;
-                left: -200px;
-                font-weight: bold;
-                color:rgb(83, 194, 231); 
-                letter-spacing: 5px; 
-                text-transform: uppercase;
-                position: relative;
-                text-align: center;
-                font-family: 'Times new roman', sans-serif;
-            }
+<head>
+    <title>Evolvion Business Portal</title>
 
-            body {
-                margin: 0;
-                height: 200vh;
-                margin-top: -450px;
-                background: 
-                    linear-gradient(to top, rgba(252, 247, 247, 0.9), rgba(255, 255, 255, 0.9) 50%),
-                    linear-gradient(to bottom, rgb(83, 194, 231), rgb(83, 194, 231) 50%); 
-                font-family: 'Arial', sans-serif;
-                color: white;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                overflow: hidden;
-                flex-direction: column;
-            }
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #eef6ff, #f7fbff);
+            color: #111;
+            overflow: hidden;
+        }
 
-            .slogan {
-                width: 1000px;
-                font-size: 12px;
-                margin-top: -150px;
-                margin-bottom: 75px;
-                font-weight: bold;
-                color:rgb(83, 194, 231);
-                letter-spacing: 5px; /* Spacing between letters */
-                text-transform: uppercase;
-                text-align: center;
-                font-family: 'Times new roman', sans-serif;
-            }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -2;
+        }
 
-            form {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                background-color: transparent; 
-                color:rgb(83, 194, 231)
-                padding: 20px;
-                border-radius: 10px;
-            }
+        body::after {
+            content: "";
+            position: fixed;
+            top: -150px;
+            right: -150px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(83,194,231,0.18), transparent 60%);
+            z-index: -1;
+        }
 
-            label{
-                margin: 10px 0;
-                font-size: 18px;
-                color: rgb(83, 194, 231);
-            }
+        .topbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
 
+        .nav {
+            margin-right: 40px;
+        }
 
-            input[type="text"] {
-                padding: 10px;
-                font-size: 16px;
-                margin: 5px 0 15px;
-                border: 2px solid rgb(83, 194, 231);
-                border-radius: 5px;
-                background-color: transparent;
-                color:rgb(83, 194, 231);
-            }
+        .brand {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: rgb(83, 194, 231);
+        }
 
-            input[type="password"] {
-                padding: 10px;
-                font-size: 16px;
-                margin: 5px 0 15px;
-                border: 2px solid rgb(83, 194, 231);
-                border-radius: 5px;
-                background-color: transparent;
-                color:rgb(83, 194, 231);
-            }
+        .badge {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: rgba(83,194,231,0.15);
+            color: rgb(83, 194, 231);
+            margin-left: 10px;
+        }
 
-            button[type="button"] {
-                padding: 10px 20px;
-                font-size: 18px;
-                border: 2px solid rgb(83, 194, 231);
-                border-radius: 5px;
-                background-color: transparent;
-                color:rgb(83, 194, 231);
-                cursor: pointer;
-                text-transform: uppercase;
-                letter-spacing: 2px;
-            }
+        .nav a {
+            margin-left: 15px;
+            font-size: 13px;
+            text-decoration: none;
+            color: #333;
+        }
 
-            button[type="Button"]:hover {
-                background-color:rgb(83, 194, 231);
-                color: rgb(1, 15, 5);
-            }
+        .nav a:hover {
+            text-decoration: underline;
+        }
 
-            .line1,
-            .line2 {
-                position: fixed;
-                left: 0;
-                width: 100%;
-                height: 20px;
-                background:rgb(83, 194, 231);
-                z-index: 9999;
-            }
+        .container {
+            display: flex;
+            height: 100vh;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 120px 10% 0 10%;
+        }
 
-            .line1 {
-                top: 0;
-            }
+        .info {
+            width: 40%;
+        }
 
-            .line2 {
-                bottom: 0;
-            }
+        .info h1 {
+            font-size: 44px;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
 
-            .home-button {
-                position: fixed;
-                top: 35px;
-                left: 20px;
-                padding: 10px 20px;
-                font-size: 18px;
-                background-color: rgb(83, 194, 231);
-                color: white;
-                border: none;
-                border-radius: 5px;
-                cursor: pointer;
-                text-transform: uppercase;
-                letter-spacing: 2px;
-            }
+        .info p {
+            color: #555;
+            line-height: 1.6;
+        }
 
-            .home-button:hover {
-                background-color:rgb(83, 194, 231); 
-            }
+        .card {
+            margin-left: auto;
+            width: 360px;
+            padding: 35px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(14px);
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            border: 1px solid rgba(83,194,231,0.2);
+        }
 
-            a{
-                color: black; 
-                text-decoration: none;
-            }
+        .card-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: rgb(83, 194, 231);
+            margin-bottom: 5px;
+        }
 
-            a:visited {
-                color: 
-            }
+        .sub {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 20px;
+        }
 
-            a:hover {
-                color: white;
-            }
+        label {
+            font-size: 12px;
+            color: #333;
+            display: block;
+            margin: 10px 0 5px;
+        }
 
-            .Signup{
-                position: fixed;
-                bottom: 60px;
-                left: 700px;
-                padding: 10px 20px;
-                font-size: 18px;
-                background-color: rgb(83, 194, 231);
-                color: white;
-                border: none;
-                border-radius: 5px;
-                cursor: pointer;
-                text-transform: uppercase;
-                letter-spacing: 2px;
-            }
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            outline: none;
+            transition: 0.2s;
+        }
 
-            .Signup:hover {
-                background-color:rgb(83, 194, 231); 
-            }
+        input:focus {
+            border-color: rgb(83,194,231);
+            box-shadow: 0 0 0 3px rgba(83,194,231,0.15);
+        }
 
-        </style>
-    </head>
-    <body>
+        .btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgb(83,194,231);
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+        }
 
-        <div class="home-button"><a href='/'>Home</a></div>
-        <div class="Signup"><a href='/signupbusiness'>Sign Up</a></div> 
+        .btn:hover {
+            background: rgb(60,170,210);
+        }
 
-        <div class="header">
-            <h1>Evolvion</h1>
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .footer-link {
+            margin-top: 12px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .footer-link a {
+            color: rgb(83,194,231);
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="brand">
+            Evolvion <span class="badge">Business Portal</span>
         </div>
 
-        <div class="slogan">
+        <div class="nav">
+            <a href="/">Home</a> 
+            <a href="/login">User Login</a> 
+            <a href="/signupbusiness">Business Sign Up</a> 
+            <a href="/signup">User Sign Up</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="info">
+            <h1>Business Access</h1>
             <p>
-                <strong>Effortless Solutions for a Smarter Tomorrow</strong>
+                Secure enterprise authentication portal for Evolvion business partners.
+                Manage systems, integrations, and dashboards in a unified environment.
             </p>
         </div>
 
-        <form>
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username"><br>
-            <label for="password">Password:</label>
-            <input type="password" id="pass" name="password"><br>
-            <button type="button"> Sign In</button>
-        </form>
+        <div class="card">
 
+            <div class="card-title">Business Sign In</div>
+            <div class="sub">Authorized access only</div>
 
-        <div class="line1"></div>
-        <div class="line2"></div>
+            <form method="POST" action="/login_attempt_business">
 
+                <label>Business Username</label>
+                <input type="text" name="username" required>
 
-    </body>
+                <label>Password</label>
+                <input type="password" name="password" required>
+
+                <button class="btn" type="submit">Access Portal</button>
+
+            </form>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <div class="footer-link">
+                Not a business? <a href="/login">User Login</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
 </html>
