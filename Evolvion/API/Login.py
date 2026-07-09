@@ -247,6 +247,3 @@ def signup_attempt_bus():
                 conn.close()
 
     return render_template("account2.html", error=error)
-
-if __name__ == '__main__':
-    app.run(debug=True)
