@@ -136,13 +136,16 @@
 
 
     <div class="profile" style="right: 40px;">
-        <div class="circle">A</div>
+        <div class="circle">
+            {{ session["user"]["username"][0].upper() }}
+        </div>
 
         <div class="dropdown">
             <a href="#">My Account</a>
-            <a href="#">Settings</a>
-            <a href="#">Logout</a>
+            <a href="/settings">Settings</a>
+            <a href="/Logout">Logout</a>
         </div>
+        
     </div>
 
 </div>

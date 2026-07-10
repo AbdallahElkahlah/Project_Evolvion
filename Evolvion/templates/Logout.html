@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Evolvion Account</title>
+
+<style>
+    body{
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #f3fff6, #f7fffb);
+        overflow: hidden;
+        color: #111;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: -120px;
+        left: -120px;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(0, 200, 90, 0.18), transparent 60%);
+        z-index: -1;
+    }
+
+    body::after {
+        content: "";
+        position: fixed;
+        bottom: -150px;
+        right: -150px;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(circle, rgba(0, 255, 140, 0.12), transparent 60%);
+        z-index: -1;
+    }
+
+    .container {
+        height: 100vh;           
+        display: flex;
+        flex-direction: column;     
+        justify-content: center;    
+        align-items: center;        
+        gap: 10px;                 
+        padding: 20px;
+        border: 1px solid black;
+        font-size: 24px;
+    }
+
+    a{
+        text-decoration: none;
+        padding: 0.1px 100px;
+        border: 1px solid black;
+        border-radius: 5px;
+    }
+
+
+</style>
+</head>
+
+<body>
+
+    <div class="container">
+            <P>Do you Wish to Logout?</a><br>
+            <a href="/login">Yes</a><br>
+            <a href="/account">No</a>
+    </div>
+
+</body>
+</html>
