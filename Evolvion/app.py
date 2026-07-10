@@ -31,8 +31,8 @@ conn.close()
 app.secret_key = os.urandom(24)
 
 
-from View.Account import *
-from View.Login import *
+from API.Account import *
+from API.Login import *
 
 if __name__ == "__main__":
     app.run(debug=True)
