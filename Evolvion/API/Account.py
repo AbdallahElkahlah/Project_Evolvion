@@ -15,85 +15,107 @@ def logout():
 
 @app.route('/settings', methods=["GET", "POST"])
 def settings():
-    return render_template("Settings.html")
 
-@app.route('/profile_info', methods=["GET", "POST"])
-def profile_info():
-    print(dict(session))
-    conn = get_db()
-    print(session.keys())
-    user = conn.execute("""
-        SELECT username, email, firstname, lastname    
-        FROM user_db
-        WHERE id = ?       
-    """, (session['user']['id'],)).fetchone()
-    
-    print(user)
-    return render_template("Profile_info.html", user=user)
-
-@app.route("/update_profile", methods=["POST"])
-def update_profile():
-    
     if "user" not in session:
         return redirect("/login")
 
     conn = get_db()
-    
-    users = []
-    
-    temp = conn.execute("""
-        SELECT * FROM user_db
-    """).fetchall()
 
-    for t in temp:
-        print(t)
+    error = None
+    success = None
 
-    username = request.form["username"]
-    firstname = request.form["firstname"]
-    lastname = request.form["lastname"]
-    email = request.form["email"]
-    
-    error = ""
-    reg_email = ""
-    reg_username = ""
-    
-    email_exists = conn.execute("""
-        SELECT email 
+
+    if request.method == "POST":
+
+        username = request.form["username"]
+        firstname = request.form["firstname"]
+        lastname = request.form["lastname"]
+        email = request.form["email"]
+
+
+        # Check email
+        email_exists = conn.execute("""
+            SELECT email
+            FROM user_db
+            WHERE email = ?
+            AND id != ?
+        """, (
+            email,
+            session["user"]["id"]
+        )).fetchone()
+
+
+        if email_exists:
+
+            error = "Email already exists"
+
+
+        else:
+
+            # Check username
+            username_exists = conn.execute("""
+                SELECT username
+                FROM user_db
+                WHERE username = ?
+                AND id != ?
+            """, (
+                username,
+                session["user"]["id"]
+            )).fetchone()
+
+
+            if username_exists:
+
+                error = "Username already exists"
+
+
+            else:
+
+                conn.execute("""
+                    UPDATE user_db
+                    SET username = ?,
+                        firstname = ?,
+                        lastname = ?,
+                        email = ?
+                    WHERE id = ?
+                """,
+                (
+                    username,
+                    firstname,
+                    lastname,
+                    email,
+                    session["user"]["id"]
+                ))
+
+                conn.commit()
+
+
+                # Update session
+                session["user"]["username"] = username
+                session["user"]["firstname"] = firstname
+                session["user"]["lastname"] = lastname
+                session["user"]["email"] = email
+
+
+                success = "Profile updated successfully"
+
+
+
+    # Always load current user data
+    user = conn.execute("""
+        SELECT username, email, firstname, lastname
         FROM user_db
-        WHERE email = ?
-    """, (reg_email,)).fetchone()
-    
-    if email_exists:
-        error = "Email already exists"
-        flash(error)
-        return render_template("register.html")
-    
-    username_exists = conn.execute("""
-        SELECT username 
-        FROM user_db
-        WHERE username = ?
-    """, (reg_username,)).fetchone()
-    
-    if username_exists:
-        error = "Username already exists"
-        flash(error)
-        return render_template("register.html")
-
-    conn.execute("""
-        UPDATE user_db
-        SET username = ?,
-            firstname = ?,
-            lastname = ?,
-            email = ?
         WHERE id = ?
-    """, (
-        username,
-        firstname,
-        lastname,
-        email,
-        session["user"]["id"]
-    ))
+    """,
+    (
+        session["user"]["id"],
+    )).fetchone()
 
-    conn.commit()
 
-    return redirect("/profile_info")
+
+    return render_template(
+        "Settings.html",
+        user=user,
+        error=error,
+        success=success
+    )

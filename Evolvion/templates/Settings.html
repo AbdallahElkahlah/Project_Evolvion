@@ -75,13 +75,10 @@ body::after {
     color:rgb(0,200,90);
 }
 
-
-/* PROFILE */
-
 .profile {
     position:relative;
     cursor:pointer;
-    margin-right:40px;
+    margin-right:55px;
 }
 
 
@@ -129,9 +126,6 @@ body::after {
     color:rgb(0,200,90);
 }
 
-
-
-/* LEFT SETTINGS MENU */
 
 .sidebar {
 
@@ -220,17 +214,102 @@ body::after {
 }
 
 
-/* PAGE CONTENT */
-
 .content {
-
-    margin-left:260px;
+    font-size:20px;
+    font-weight:600;
+    letter-spacing:2px;
+    color:rgb(0,200,90);
+    margin-left:120px;
+    margin-top: -50px;
     padding-top:120px;
     padding-left:40px;
+}
 
+form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.profile-container {
+    display: grid;
+    grid-template-columns: repeat(2, 300px);
+    gap: 70px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.info-box {
+    width: 300px;
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.info-box input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.save-btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    border-radius: 10px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background: #3e8e41;
+}
+
+.profile-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #14532d;
+    background: rgba(255,255,255,0.6);
+    padding: 15px 35px;
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    width: 1120px;
+    margin-top: 150px;
+    margin-left: 150px;
+}
+
+.profile-title::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: #4CAF50;
+    border-radius: 10px;
+    margin: 12px auto 0;
+}
+
+.error {
+    color:#dc2626;
+    margin-top:20px;
+    font-size:18px;
 }
 
 
+.success {
+    color:#16a34a;
+    margin-top:20px;
+    font-size:18px;
+}
 
 </style>
 
@@ -285,7 +364,7 @@ body::after {
 
     <div class="submenu">
 
-        <a href="/profile_info">Profile</a>
+        <a href="#" onclick="openProfile(); return false;">Profile</a>
 
     </div>
 
@@ -295,7 +374,6 @@ body::after {
 
     <div class="submenu">
 
-        <a href="#">Data Sharing</a>
         <a href="#">Permissions</a>
         <a href="#">Password</a>
 
@@ -319,22 +397,22 @@ body::after {
 
 </div>
 
-
-
-
-
 <div class="content">
-
-    <h1>Account Settings</h1>
-
-    <p>Select an option from the menu.</p>
-
-
+    <div id="settings-content"></div>
 </div>
 
+{% if error %}
+<div class="error">
+    {{ error }}
+</div>
+{% endif %}
 
 
-
+{% if success %}
+<div class="success">
+    {{ success }}
+</div>
+{% endif %}
 
 <script>
 
@@ -370,6 +448,16 @@ body::after {
 
 </script>
 
+<script>
+    window.user = {
+        username: "{{ user.username }}",
+        firstname: "{{ user.firstname }}",
+        lastname: "{{ user.lastname }}",
+        email: "{{ user.email }}"
+    };
+</script>
+
+<script src="{{ url_for('static', filename='settings.bundle.js') }}"></script>
 
 </body>
 </html>
