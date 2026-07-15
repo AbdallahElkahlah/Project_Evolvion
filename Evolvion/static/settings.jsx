@@ -5,7 +5,7 @@ import { createRoot } from "react-dom/client";
 function Settings() {
 
     const [page, setPage] = useState("settings");
-    const [user, setUser] = useState(window.user);
+    const [user, setUser] = useState(window.user);  
 
 
     useEffect(() => {
@@ -60,11 +60,7 @@ function Settings() {
                     Profile Information
                 </h1>
 
-                <form 
-                    className="profile-form" 
-                    action="/settings" 
-                    method="POST"
-                >
+                <form className="profile-form" action="/settings" method="POST">
 
                     <div className="profile-container">
 

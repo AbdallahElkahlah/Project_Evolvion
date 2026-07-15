@@ -1,0 +1,50 @@
+#!/bin/bash
+set -Eeuo pipefail
+
+usage() {
+  echo "Usage: $0 (create|destroy|reset|dump)"
+}
+
+if [ $# -ne 1 ]; then
+  usage
+  exit 1
+fi
+
+DB_FILE="var/Evolvion.sqlite3"
+
+case $1 in
+  "create")
+    if [ -f "$DB_FILE" ]; then
+      echo "Error: Database already exists"
+      exit 1
+    else
+      sqlite3 "$DB_FILE" < sql/schema.sql
+      echo "Database created."
+    fi
+    ;;
+
+  "destroy")
+    rm -f "$DB_FILE"
+    echo "Database destroyed."
+    ;;
+
+  "reset")
+    rm -f "$DB_FILE"
+    sqlite3 "$DB_FILE" < sql/schema.sql
+    echo "Database reset."
+    ;;
+
+  "dump")
+    echo "===== USER_DB ====="
+    sqlite3 -header -column "$DB_FILE" "SELECT * FROM user_db;"
+
+    echo
+    echo "===== BUS_DB ====="
+    sqlite3 -header -column "$DB_FILE" "SELECT * FROM bus_db;"
+    ;;
+
+  *)
+    usage
+    exit 1
+    ;;
+esac

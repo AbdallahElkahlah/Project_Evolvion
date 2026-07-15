@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Check if the SQLite database exists
+if [ ! -f "var/Evolvion.sqlite3" ]; then
+    echo "Error: can't find database var/Evolvion.sqlite3"
+    echo "Try: ./bin/Evolvion create"
+    exit 1
+fi
+
+# Run the Flask development server
+npx webpack --watch &
+flask --app Evolvion --debug run --host 0.0.0.0 --port 8000

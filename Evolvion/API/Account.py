@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, abort, url_for, session, flash
+from flask import Flask, render_template, request, redirect, abort, url_for, session, flash, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 import random
@@ -26,7 +26,7 @@ def settings():
 
 
     if request.method == "POST":
-
+        
         username = request.form["username"]
         firstname = request.form["firstname"]
         lastname = request.form["lastname"]
@@ -111,11 +111,4 @@ def settings():
         session["user"]["id"],
     )).fetchone()
 
-
-
-    return render_template(
-        "Settings.html",
-        user=user,
-        error=error,
-        success=success
-    )
+    return render_template("Settings.html", error=error, success=success, user=user)
