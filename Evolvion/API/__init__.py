@@ -9,3 +9,7 @@ from API.Login import signbusiness
 from API.Login import signup_attempt_bus
 from API.Account import account
 from API.Account import logout
+from API.Account import settings
+from API.Account import account_business
+from API.Account import logout_business
+from API.Account import settings_business

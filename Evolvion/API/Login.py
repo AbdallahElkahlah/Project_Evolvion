@@ -196,7 +196,7 @@ def login_attempt_business():
 
                 if check_password_hash(stored_password, bus_password):
                     session["user"] = user
-                    return render_template("account2.html", error = error)
+                    return render_template("accountbusiness.html", error = error)
                 else:
                     error = "Invalid password"
             else:
@@ -285,4 +285,4 @@ def signup_attempt_bus():
             finally:
                 conn.close()
 
-    return render_template("account2.html", error=error)
+    return render_template("accountbusiness.html", error=error)

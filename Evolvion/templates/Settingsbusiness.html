@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Evolvion Account</title>
+
+<style>
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #f3fff6, #f7fffb);
+    overflow: hidden;
+    color: #111;
+}
+
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -120px;
+    left: -120px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgb(83, 194, 231), transparent 60%);
+    z-index: -1;
+}
+
+
+body::after {
+    content: "";
+    position: fixed;
+    bottom: -150px;
+    right: -150px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(0,255,140,.12), transparent 60%);
+    z-index: -1;
+}
+
+
+/* TOP BAR */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 40px;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,.06);
+}
+
+
+.brand {
+    font-size:24px;
+    font-weight:600;
+    letter-spacing:2px;
+    color:rgb(83, 194, 231);
+    margin-right:auto;
+    margin-left:40px;
+}
+
+
+.badge {
+    font-size:12px;
+    padding:6px 10px;
+    border-radius:20px;
+    background:rgba(83,194,231,.15);
+    color:rgb(83, 194, 231);
+}
+
+.profile {
+    position:relative;
+    cursor:pointer;
+    margin-right:55px;
+}
+
+
+.circle {
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:rgb(83, 194, 231);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:bold;
+}
+
+
+.dropdown {
+    position:absolute;
+    right:0;
+    top:55px;
+    width:170px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+    display:none;
+}
+
+
+.profile:hover .dropdown,
+.dropdown:hover {
+    display:block;
+}
+
+
+.dropdown a {
+    display:block;
+    padding:12px;
+    text-decoration:none;
+    color:#333;
+}
+
+
+.dropdown a:hover {
+    background:rgba(0,200,90,.08);
+    color:rgb(83, 194, 231);
+}
+
+
+.sidebar {
+
+    position:fixed;
+    top:85px;
+    left:0;
+
+    width:260px;
+    height:calc(100vh - 85px);
+
+    background:rgba(255,255,255,.65);
+    backdrop-filter:blur(15px);
+
+    border-right:1px solid rgba(0,200,90,.15);
+
+    padding-top:20px;
+}
+
+
+
+.sidebar h2 {
+
+    color:rgb(83, 194, 231);
+    text-align:center;
+    font-size:20px;
+
+}
+
+
+
+.menu-btn {
+
+    width:100%;
+    padding:15px 25px;
+
+    border:none;
+    background:none;
+
+    text-align:left;
+    font-size:15px;
+
+    cursor:pointer;
+
+    color:#222;
+
+}
+
+
+.menu-btn:hover {
+
+    background:rgba(0,200,90,.08);
+    color:rgb(83, 194, 231);
+
+}
+
+
+
+.submenu {
+
+    display:none;
+    background:rgba(0,200,90,.04);
+
+}
+
+
+.submenu a {
+
+    display:block;
+
+    padding:12px 45px;
+
+    text-decoration:none;
+
+    color:#444;
+
+    font-size:14px;
+
+}
+
+
+.submenu a:hover {
+
+    background:rgba(0,200,90,.12);
+    color:rgb(83, 194, 231);
+
+}
+
+
+.content {
+    font-size:20px;
+    font-weight:600;
+    letter-spacing:2px;
+    color:rgb(83, 194, 231);
+    margin-left:120px;
+    margin-top: -50px;
+    padding-top:120px;
+    padding-left:40px;
+}
+
+form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.profile-container {
+    display: grid;
+    grid-template-columns: repeat(2, 300px);
+    gap: 70px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.info-box {
+    width: 300px;
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.info-box input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.save-btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    border-radius: 10px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background: rgb(83, 194, 231);
+}
+
+.profile-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #144453;
+    background: rgba(255,255,255,0.6);
+    padding: 15px 35px;
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    width: 1120px;
+    margin-top: 150px;
+    margin-left: 150px;
+}
+
+.profile-title::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: #4CAF50;
+    border-radius: 10px;
+    margin: 12px auto 0;
+}
+
+.error {
+    color:#dc2626;
+    margin-top: 200px;
+    margin-left: 700px;
+    font-size:16px;
+}
+
+
+.success {
+    color:#16a34a;
+    margin-top: 200px;
+    margin-left: 700px;
+    font-size:16px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="topbar">
+
+
+    <div class="brand">
+        Evolvion <span class="badge">Business Settings</span>
+    </div>
+
+
+
+    <div class="profile">
+
+        <div class="circle">
+            {{ session["user"]["username_bus"][0].upper() }}
+        </div>
+
+
+        <div class="dropdown">
+            <a href="/">Home</a>
+            <a href="/accountbusiness">My Dashboard</a>
+            <a href="/settingsbusiness">Settings</a>
+            <a href="/Logoutbusiness">Logout</a>
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<div class="sidebar">
+
+
+<h2>Settings</h2>
+
+
+
+    <button class="menu-btn">
+        Account 
+    </button>
+
+    <div class="submenu">
+
+        <a href="#" onclick="openProfilebusiness(); return false;">Profile</a>
+
+    </div>
+
+    <button class="menu-btn">
+        Privacy 
+    </button>
+
+    <div class="submenu">
+
+        <a href="#">Permissions</a>
+        <a href="#">Password</a>
+
+    </div>
+
+
+
+
+
+    <button class="menu-btn">
+        Advanced 
+    </button>
+
+    <div class="submenu">
+
+        <a href="#">Login History</a>
+        <a href="#">Connected Apps</a>
+
+    </div>
+
+
+</div>
+
+<div class="content">
+    <div id="settings-content"></div>
+</div>
+
+{% if error %}
+<div class="error">
+    {{ error }}
+</div>
+{% endif %}
+
+
+{% if success %}
+<div class="success">
+    {{ success }}
+</div>
+{% endif %}
+
+<script>
+
+    let buttons = document.querySelectorAll(".menu-btn");
+
+
+    buttons.forEach(button => {
+
+
+        button.addEventListener("click",()=>{
+
+
+            let menu = button.nextElementSibling;
+
+
+            if(menu.style.display === "block"){
+
+                menu.style.display="none";
+
+            }
+
+            else{
+
+                menu.style.display="block";
+
+            }
+
+
+        });
+
+
+    });
+
+</script>
+
+<script>
+    window.user = {
+        username: "{{ user.username_bus }}",
+        firstname: "{{ user.firstname_bus }}",
+        lastname: "{{ user.lastname_bus }}",
+        email: "{{ user.email_bus }}"
+    };
+</script>
+
+<script src="{{ url_for('static', filename='settingsbusiness.bundle.js') }}"></script>
+
+</body>
+</html>

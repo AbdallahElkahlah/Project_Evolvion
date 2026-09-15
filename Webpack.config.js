@@ -1,12 +1,19 @@
 const path = require("path")
 
 module.exports = {
+
     mode: "development",
-    entry: "./Evolvion/static/settings.jsx",
+
+    entry: {
+        settings: "./Evolvion/static/settings.jsx",
+        settingsbusiness: "./Evolvion/static/settingsbusiness.jsx"
+    },
+
     output: {
         path: path.resolve(__dirname, "evolvion/static"),
-        filename: "settings.bundle.js"
+        filename: "[name].bundle.js"
     },
+
     module: {
         rules: [
             {
@@ -24,7 +31,9 @@ module.exports = {
             }
         ]
     },
+
     resolve: {
         extensions: [".js", ".jsx"]
     }
+
 };
