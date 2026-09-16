@@ -2,22 +2,22 @@ import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 
 
-function Settings() {
+function Settings({ isBusiness = false}) {
 
-    const [page, setPage] = useState("settings");
+    const [page, setPage] = useState(isBusiness ? "settingsbusiness": "settings");
     const [user, setUser] = useState(window.user);  
 
 
     useEffect(() => {
 
         const openProfileHandler = () => {
-            setPage("settings");
+            setPage(isBusiness ? "settingsbusiness": "settings");
         };
 
-        window.addEventListener("opensettings", openProfileHandler);
+        window.addEventListener(isBusiness ? "opensettingsbusiness" : "opensettings", openProfileHandler);
 
         return () => {
-            window.removeEventListener("opensettings", openProfileHandler);
+            window.removeEventListener(isBusiness ? "opensettingsbusiness" : "opensettings", openProfileHandler);
         };
 
     }, []);
@@ -26,13 +26,13 @@ function Settings() {
     useEffect(() => {
 
         const openProfileHandler = () => {
-            setPage("profile");
+            setPage(isBusiness ? "profilebusiness": "profile");
         };
 
-        window.addEventListener("openProfile", openProfileHandler);
+        window.addEventListener(isBusiness ? "openProfilebusiness": "openProfile", openProfileHandler);
 
         return () => {
-            window.removeEventListener("openProfile", openProfileHandler);
+            window.removeEventListener(isBusiness ? "openProfilebusiness": "openProfile", openProfileHandler);
         };
 
     }, []);
@@ -44,23 +44,26 @@ function Settings() {
         });
     };
 
+    const profilespage = isBusiness ? "profilebusiness": "profile";
+    const settingspage = isBusiness ? "settingsbusiness": "settings";
+
     return (
     <>
-        {page === "settings" && (
+        {page === settingspage && (
             <div className="content">
-                <h1>Account Settings</h1>
+                <h1>{isBusiness ? "Business Settings": "Account Settings"}</h1>
                 <h3>Select an option from the menu</h3>
             </div>
         )}
 
-        {page === "profile" && (
+        {page === profilespage && (
             <div className="profile-page">
 
                 <h1 className="profile-title">
                     Profile Information
                 </h1>
 
-                <form className="profile-form" action="/settings" method="POST">
+                <form className="profile-form" action={isBusiness ? "/settingsbusiness" : "/settings"} method="POST">
 
                     <div className="profile-container">
 
@@ -71,7 +74,7 @@ function Settings() {
 
                             <input
                                 name="username"
-                                value={user.username}
+                                value={user?.username}
                                 onChange={handleChange}
                             />
                         </div>
@@ -84,7 +87,7 @@ function Settings() {
 
                             <input
                                 name="firstname"
-                                value={user.firstname}
+                                value={user?.firstname}
                                 onChange={handleChange}
                             />
                         </div>
@@ -97,7 +100,7 @@ function Settings() {
 
                             <input
                                 name="lastname"
-                                value={user.lastname}
+                                value={user?.lastname}
                                 onChange={handleChange}
                             />
                         </div>
@@ -110,7 +113,7 @@ function Settings() {
 
                             <input
                                 name="email"
-                                value={user.email}
+                                value={user?.email}
                                 onChange={handleChange}
                             />
                         </div>
@@ -136,10 +139,15 @@ function Settings() {
 createRoot(
     document.getElementById("settings-content")
 ).render(
-    <Settings />
+    <Settings isBusiness={window.isBusiness} />
 );
 
 window.openProfile = function () {
     console.log("Profile clicked");
     window.dispatchEvent(new Event("openProfile"));
+};
+
+window.openProfilebusiness = function () {
+    console.log("Profile clicked");
+    window.dispatchEvent(new Event("openProfilebusiness"));
 };

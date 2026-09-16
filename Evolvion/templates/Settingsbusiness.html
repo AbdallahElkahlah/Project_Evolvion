@@ -450,6 +450,8 @@ form {
 </script>
 
 <script>
+    window.isBusiness = true;
+    
     window.user = {
         username: "{{ user.username_bus }}",
         firstname: "{{ user.firstname_bus }}",
@@ -458,7 +460,7 @@ form {
     };
 </script>
 
-<script src="{{ url_for('static', filename='settingsbusiness.bundle.js') }}"></script>
+<script src="{{ url_for('static', filename='settings.bundle.js') }}"></script>
 
 </body>
 </html>

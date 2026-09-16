@@ -5,8 +5,7 @@ module.exports = {
     mode: "development",
 
     entry: {
-        settings: "./Evolvion/static/settings.jsx",
-        settingsbusiness: "./Evolvion/static/settingsbusiness.jsx"
+        settings: "./Evolvion/static/settings.jsx"
     },
 
     output: {
